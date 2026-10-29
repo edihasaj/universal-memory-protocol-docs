@@ -17,8 +17,9 @@ from, which is how we decide what to write next.
 
 The counter is configured without custom events, so it counts page views and we do
 not track clicks, buttons, or form input. It sets no cookies. The tracked page URL
-is recorded with the query string and the `#` fragment taken out, so link
-parameters and in-page section anchors are not part of the counted page address.
+retains only the standard campaign tags `utm_source`, `utm_medium`, `utm_campaign`,
+`utm_term`, and `utm_content` for attribution. Other query parameters and the `#`
+fragment are removed from tracked page addresses.
 
 You have a choice. If your browser sends a Do Not Track signal, the script stays
 off, and blocking `insights.applifyer.com` in a content blocker works just as well.
