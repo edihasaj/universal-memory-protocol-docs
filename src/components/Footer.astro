@@ -12,6 +12,10 @@ const askAi = [
 
 <Default><slot /></Default>
 
+<nav class="site-legal" aria-label="Website policies">
+  <a href="/privacy/">Website privacy</a>
+</nav>
+
 <div class="ask-ai">
   <p class="ask-ai__label">Ask your AI assistant about Universal Memory Protocol</p>
   <nav class="ask-ai__links" aria-label="Ask an AI assistant about Universal Memory Protocol">
@@ -32,6 +36,21 @@ const askAi = [
 </div>
 
 <style>
+  .site-legal {
+    margin-top: 1.5rem;
+  }
+
+  .site-legal a {
+    color: var(--sl-color-gray-2);
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .site-legal a:hover {
+    color: var(--sl-color-text-accent);
+  }
+
   .ask-ai {
     margin-top: 1.5rem;
     padding-top: 1.25rem;

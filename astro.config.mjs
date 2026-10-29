@@ -5,6 +5,15 @@ import starlight from "@astrojs/starlight";
 const site = "https://universalmemoryprotocol.io";
 const ogImage = `${site}/og.png`;
 
+// Self-hosted Umami (insights.applifyer.com). Website page views only: no
+// custom events, no cookies, query strings and URL fragments are stripped by
+// the tracker, and it stays silent when the browser requests Do Not Track.
+const analytics = {
+  src: "https://insights.applifyer.com/script.js",
+  websiteId: "bf59e24b-d203-4db1-9802-b189dd54d978",
+  domains: "universalmemoryprotocol.io,www.universalmemoryprotocol.io",
+};
+
 export default defineConfig({
   site,
   integrations: [
@@ -24,6 +33,18 @@ export default defineConfig({
         },
       ],
       head: [
+        {
+          tag: "script",
+          attrs: {
+            defer: true,
+            src: analytics.src,
+            "data-website-id": analytics.websiteId,
+            "data-domains": analytics.domains,
+            "data-do-not-track": "true",
+            "data-exclude-search": "true",
+            "data-exclude-hash": "true",
+          },
+        },
         { tag: "meta", attrs: { property: "og:image", content: ogImage } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },

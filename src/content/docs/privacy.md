@@ -1,0 +1,29 @@
+---
+title: "Privacy"
+description: "How universalmemoryprotocol.io counts website visits, and what you can turn off."
+---
+
+This page is about the documentation website, `universalmemoryprotocol.io` and
+`www.universalmemoryprotocol.io`. It describes what we learn from a visit to these
+pages, and nothing else.
+
+We count page views with a self-hosted [Umami](https://umami.is) instance that we
+run ourselves at `insights.applifyer.com`, so the visit request goes to our own
+server rather than to an advertising platform. Each visit contributes one counted
+page view: which page was opened, the referring site, and a rough device picture -
+browser, screen size, browser language, and an approximate location. We read those
+numbers in aggregate to see which pages people actually open and where they came
+from, which is how we decide what to write next.
+
+The counter is configured without custom events, so it counts page views and we do
+not track clicks, buttons, or form input. It sets no cookies. The tracked page URL
+is recorded with the query string and the `#` fragment taken out, so link
+parameters and in-page section anchors are not part of the counted page address.
+
+You have a choice. If your browser sends a Do Not Track signal, the script stays
+off, and blocking `insights.applifyer.com` in a content blocker works just as well.
+The documentation is static HTML and needs neither of them, so every page, this one
+included, reads exactly the same either way.
+
+This site is operated by Edi Hasaj. Questions about this page are welcome as an
+issue on the project's [GitHub](https://github.com/edihasaj/universal-memory-protocol).
