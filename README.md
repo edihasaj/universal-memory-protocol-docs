@@ -34,8 +34,10 @@ when adding or removing documentation pages.
 Page views are counted by one self-hosted Umami script, declared once in the
 Starlight `head` in `astro.config.mjs`. It loads from `insights.applifyer.com`,
 uses the fleet's `insights.js` endpoint, is restricted to production domains by `data-domains`, and carries
-`data-do-not-track`, `data-exclude-search`, and `data-exclude-hash`; there are no
-custom events anywhere in the site. The fleet tracker retains only the five
+`data-do-not-track`, `data-exclude-search`, and `data-exclude-hash`. The only
+custom events are Compass conversion clicks on the homepage hero actions and
+specification card (`data-umami-event` + `data-umami-event-location`, no event
+data). The fleet tracker retains only the five
 standard UTM attribution fields and removes other query data and fragments.
 
 The visitor-facing notice is `src/content/docs/privacy.md`, reachable from the

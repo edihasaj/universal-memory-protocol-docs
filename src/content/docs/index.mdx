@@ -11,14 +11,23 @@ hero:
       link: /specification/
       icon: right-arrow
       variant: primary
+      attrs:
+        data-umami-event: docs_click
+        data-umami-event-location: hero
     - text: Quickstart
       link: /quickstart/
       icon: rocket
       variant: secondary
+      attrs:
+        data-umami-event: docs_click
+        data-umami-event-location: hero
     - text: GitHub
       link: https://github.com/edihasaj/universal-memory-protocol
       icon: external
       variant: minimal
+      attrs:
+        data-umami-event: cta_click
+        data-umami-event-location: hero
 ---
 
 import { LinkCard } from '@astrojs/starlight/components';
@@ -220,4 +229,6 @@ engine underneath, so implementations compete on quality while staying interoper
   title="Read the specification →"
   description="Record format, the six operations, three bindings, conformance levels, and the trust model."
   href="/specification/"
+  data-umami-event="docs_click"
+  data-umami-event-location="project_card"
 />

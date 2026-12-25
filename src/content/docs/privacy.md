@@ -15,8 +15,11 @@ browser, screen size, browser language, and an approximate location. We read tho
 numbers in aggregate to see which pages people actually open and where they came
 from, which is how we decide what to write next.
 
-The counter is configured without custom events, so it counts page views and we do
-not track clicks, buttons, or form input. It sets no cookies. The tracked page URL
+In addition to page views, the counter records only a fixed set of anonymous
+conversion clicks on the homepage hero and specification card (for example,
+reading the spec or opening the quickstart), each tagged only with its page
+location. It does not track form input or any other clicks, and it sends no
+event data. It sets no cookies. The tracked page URL
 retains only the standard campaign tags `utm_source`, `utm_medium`, `utm_campaign`,
 `utm_term`, and `utm_content` for attribution. Other query parameters and the `#`
 fragment are removed from tracked page addresses.
