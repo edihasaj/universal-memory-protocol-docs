@@ -31,6 +31,7 @@ hero:
 ---
 
 import { LinkCard } from '@astrojs/starlight/components';
+import AgentSetup from '../../components/AgentSetup.astro';
 import Feature from '../../components/Feature.astro';
 import FeatureGrid from '../../components/FeatureGrid.astro';
 
@@ -45,6 +46,8 @@ Claude/Codex project notes, Recall exports, Obsidian folders, Postgres, Redis,
 SQLite, and vector databases. UMP turns those into one portable memory shape and
 one small operation set, so new agents and new stores can extend the same memory
 instead of starting over.
+
+<AgentSetup />
 
 <FeatureGrid>
   <Feature title="Tools - MCP" icon="mcp">

@@ -1,0 +1,160 @@
+---
+const prompt = "Set me up on Universal Memory Protocol: https://universalmemoryprotocol.io/agent-ready.md";
+const promptUrl = "https://universalmemoryprotocol.io/agent-ready.md";
+---
+
+<section class="agent-setup" aria-labelledby="agent-setup-title" data-agent-setup>
+  <div class="agent-setup__intro">
+    <p class="agent-setup__eyebrow">A prompt to get started</p>
+    <h2 id="agent-setup-title">Set up with your AI agent</h2>
+    <p class="agent-setup__helper">Paste into your AI agent.</p>
+  </div>
+  <div class="agent-setup__action">
+    <p class="agent-setup__prompt" data-copy-text={prompt}>
+      Set me up on Universal Memory Protocol:
+      <a href={promptUrl} target="_blank" rel="noopener noreferrer">{promptUrl}</a>
+    </p>
+    <button class="agent-setup__copy" type="button" data-copy-button>Copy</button>
+  </div>
+  <p class="agent-setup__status" aria-live="polite" data-copy-status></p>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-agent-setup] [data-copy-button]");
+  const prompt = document.querySelector<HTMLElement>("[data-agent-setup] [data-copy-text]");
+  const status = document.querySelector<HTMLElement>("[data-agent-setup] [data-copy-status]");
+
+  button?.addEventListener("click", async () => {
+    const text = prompt?.dataset.copyText;
+    if (!text) return;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+      if (status) status.textContent = "Prompt copied to clipboard.";
+      window.setTimeout(() => {
+        button.textContent = "Copy";
+        if (status) status.textContent = "";
+      }, 1800);
+    } catch {
+      button.textContent = "Copy failed";
+      if (status) status.textContent = "Clipboard access failed. Select and copy the prompt above.";
+    }
+  });
+</script>
+
+<style>
+  .agent-setup {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin: 2rem 0 2.5rem;
+    padding: clamp(1.25rem, 3vw, 1.8rem);
+    border: 1px solid color-mix(in srgb, var(--ump-ember) 38%, var(--sl-color-gray-5));
+    border-radius: 1rem;
+    background:
+      radial-gradient(500px 180px at 0% 0%, color-mix(in srgb, var(--ump-ember) 13%, transparent), transparent 70%),
+      color-mix(in srgb, var(--sl-color-bg) 93%, var(--ump-ember) 7%);
+    box-shadow: 0 18px 42px -32px color-mix(in srgb, var(--ump-ember) 60%, transparent);
+  }
+
+  .agent-setup__intro :where(p, h2),
+  .agent-setup__prompt,
+  .agent-setup__status {
+    margin: 0;
+  }
+
+  .agent-setup__eyebrow {
+    margin-bottom: 0.4rem !important;
+    color: var(--ump-amber);
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .agent-setup__intro h2 {
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    line-height: 1.15;
+  }
+
+  .agent-setup__helper {
+    margin-top: 0.45rem !important;
+    color: var(--sl-color-gray-2);
+    font-size: 0.92rem;
+  }
+
+  .agent-setup__action {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .agent-setup__prompt {
+    min-width: 0;
+    flex: 1;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.65rem;
+    background: color-mix(in srgb, var(--sl-color-bg) 85%, black 15%);
+    color: var(--sl-color-gray-1);
+    font-family: var(--sl-font-mono);
+    font-size: 0.78rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .agent-setup__prompt a {
+    color: var(--ump-amber);
+    text-underline-offset: 0.2em;
+  }
+
+  .agent-setup__copy {
+    min-height: 2.75rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--ump-ember);
+    border-radius: 0.65rem;
+    background: linear-gradient(100deg, var(--ump-ember), #ff7a4d);
+    color: #1a0a06;
+    font: 600 0.9rem var(--sl-font);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .agent-setup__copy:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px -12px var(--ump-ember);
+  }
+
+  .agent-setup__copy:focus-visible {
+    outline: 2px solid var(--ump-amber);
+    outline-offset: 3px;
+  }
+
+  .agent-setup__status {
+    grid-column: 2;
+    min-height: 1.25em;
+    color: var(--sl-color-gray-2);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 42rem) {
+    .agent-setup {
+      grid-template-columns: 1fr;
+    }
+
+    .agent-setup__action {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .agent-setup__copy {
+      align-self: flex-start;
+    }
+
+    .agent-setup__status {
+      grid-column: 1;
+    }
+  }
+</style>
